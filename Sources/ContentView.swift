@@ -137,12 +137,19 @@ struct ContentView: View {
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(stations(for: tier)) { station in
-                        StationCard(station: station)
+                    LazyVGrid(columns: cardColumns, alignment: .leading, spacing: 12) {
+                        ForEach(stations(for: tier)) { station in
+                            StationCard(station: station)
+                        }
                     }
                 }
             }
         }
+    }
+
+    // Adaptive columns: 1 column on iPhone / folded, 2+ on iPad / unfolded.
+    private var cardColumns: [GridItem] {
+        [GridItem(.adaptive(minimum: 340), spacing: 12, alignment: .top)]
     }
 
     @ViewBuilder
@@ -161,8 +168,10 @@ struct ContentView: View {
             .padding(24)
             .glassEffect(in: .rect(cornerRadius: 20))
         } else {
-            ForEach(searchResults) { station in
-                StationCard(station: station)
+            LazyVGrid(columns: cardColumns, alignment: .leading, spacing: 12) {
+                ForEach(searchResults) { station in
+                    StationCard(station: station)
+                }
             }
         }
     }
@@ -232,22 +241,24 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("省时技巧")
                 .font(.title2.bold())
-            ForEach(GuideData.tips) { tip in
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "lightbulb.fill")
-                        .foregroundStyle(Color(red: 0.95, green: 0.65, blue: 0.10))
-                        .font(.title3)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(tip.title)
-                            .font(.headline)
-                        Text(tip.body)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            LazyVGrid(columns: cardColumns, alignment: .leading, spacing: 12) {
+                ForEach(GuideData.tips) { tip in
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "lightbulb.fill")
+                            .foregroundStyle(Color(red: 0.95, green: 0.65, blue: 0.10))
+                            .font(.title3)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(tip.title)
+                                .font(.headline)
+                            Text(tip.body)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassEffect(in: .rect(cornerRadius: 20))
                 }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .glassEffect(in: .rect(cornerRadius: 20))
             }
         }
     }
