@@ -1,8 +1,6 @@
 import SwiftUI
 
-struct GuideView: View {
-    var onReplay: (() -> Void)? = nil
-
+struct ContentView: View {
     @State private var filter: Tier? = nil
     @State private var searchText = ""
 
@@ -50,18 +48,6 @@ struct GuideView: View {
             .navigationTitle("北京地铁快速换乘")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: "搜车站或线路，如 9号线")
-            .toolbar {
-                if let onReplay {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            onReplay()
-                        } label: {
-                            Image(systemName: "lock.open.fill")
-                        }
-                        .accessibilityLabel("重新越狱")
-                    }
-                }
-            }
         }
     }
 
