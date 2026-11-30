@@ -10,21 +10,21 @@ struct BJSubwayApp: App {
 }
 
 struct RootView: View {
-    @State private var enteredGuide = false
+    @AppStorage("isFakeJailbroken") private var isFakeJailbroken = false
 
     var body: some View {
         ZStack {
-            if enteredGuide {
+            if isFakeJailbroken {
                 GuideView(onReplay: {
                     withAnimation(.easeInOut(duration: 0.4)) {
-                        enteredGuide = false
+                        isFakeJailbroken = false
                     }
                 })
                 .transition(.opacity)
             } else {
                 SimView(onEnter: {
                     withAnimation(.easeInOut(duration: 0.5)) {
-                        enteredGuide = true
+                        isFakeJailbroken = true
                     }
                 })
                 .transition(.opacity)
