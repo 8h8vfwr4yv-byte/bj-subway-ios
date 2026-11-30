@@ -27,6 +27,7 @@ jobs:
             -derivedDataPath build/DD build
       - name: Package IPA
         run: |
+          rm -f BJSubway.ipa
           mkdir -p Payload
           cp -R "build/DD/Build/Products/Release-iphoneos/BJSubway.app" Payload/
           zip -qry BJSubway.ipa Payload

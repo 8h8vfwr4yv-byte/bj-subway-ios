@@ -1,0 +1,4 @@
+BJSubway.ipa
+build/
+Payload/
+*.xcodeproj/
